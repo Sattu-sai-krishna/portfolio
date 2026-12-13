@@ -17,6 +17,7 @@
     try { if (localStorage.getItem('sk-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}
   </script>
   <script src="portfolio.js" defer></script>
+  <script src="demo.js" defer></script>
 </head>
 <body>
   <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute">
@@ -132,6 +133,22 @@
         </article>
       </div>
     </section>
+    <section id="demo" class="wrap block split" aria-labelledby="demo-title">
+      <div><p class="demo-kicker">Multimodal AI Copilot</p>
+        <h2 id="demo-title">Try the<br> assistant<span class="period">.</span></h2></div>
+      <form id="college-chat">
+        <label for="question">Ask about Thangavelu Engineering College</label>
+        <div class="examples">
+          <button type="button">Which courses are offered?</button>
+          <button type="button">Where is the campus?</button>
+        </div>
+        <textarea id="question" name="question" rows="3" required minlength="2" maxlength="1000" placeholder="Type a college question…" aria-describedby="privacy"></textarea>
+        <p id="privacy">Questions may go to Groq, Gemini and web search. Leave out personal details. Check important answers with the college.</p>
+        <button type="submit" class="btn solid">Ask assistant</button>
+        <button type="button" id="cancel-query" class="btn outline" hidden>Cancel</button>
+        <div id="reply" role="status" aria-live="polite"></div>
+      </form>
+    </section>
     <section id="skills" class="wrap block split" aria-labelledby="skills-title">
       <h2 id="skills-title">Technical skills<span class="period">.</span></h2>
       <div class="rows">
@@ -186,6 +203,7 @@
   </dialog>
   <template id="copilot">
     <p class="category">Generative AI</p><h2>Multimodal AI Copilot</h2>
+    <a class="btn outline" href="#demo">Try the assistant</a>
     <p>A student might type a question, record a voice note or share a page from a document. I built a single assistant that can search college material using any of those inputs.</p>
     <dl><div><dt>Ragas faithfulness</dt><dd>94.2%</dd></div><div><dt>95th percentile latency</dt><dd>1.18 s</dd></div></dl>
     <h3>How it works</h3>

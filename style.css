@@ -259,3 +259,17 @@ dialog::backdrop{background:rgba(16,16,15,.54);backdrop-filter:blur(4px)}
 }
 
 #resumes a{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:.25em} #resumes a:hover{color:var(--accent)} .case-copy dd{overflow-wrap:anywhere}
+
+.demo-kicker{color:var(--accent-deep);font-weight:700;margin-bottom:.6rem}
+#college-chat{min-width:0}
+#college-chat label{font:650 1.28rem var(--heading)}
+.examples{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
+.examples button{background:var(--tag);border:1px solid var(--line);border-radius:1.5rem;padding:.55rem .9rem;font-size:.9rem;color:var(--ink)}
+.examples button:hover{border-color:var(--accent)}
+#question{display:block;width:100%;resize:vertical;background:var(--bg);color:var(--ink);font:inherit;padding:1rem;border-radius:12px;border:1px solid var(--border)}
+#question:focus{outline:2px solid var(--accent)}
+#privacy,#reply small{display:block;color:var(--secondary);font-size:.88rem;margin:.8rem 0 1rem}
+#cancel-query[hidden]{display:none}
+#college-chat button:disabled{opacity:.65;cursor:wait}
+#reply:not(:empty){margin-top:1rem;background:var(--tag);padding:1rem;border-left:3px solid var(--accent);border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere}
+@media print{#demo{display:none}}

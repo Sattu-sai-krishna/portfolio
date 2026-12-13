@@ -109,7 +109,12 @@
   }));
   dialog.addEventListener('cancel', event => {event.preventDefault(); closeCase();});
   dialog.addEventListener('click', event => {if (event.target === dialog) closeCase();});
-  dialog.addEventListener('close', () => opener?.focus({preventScroll:true}));
+  dialog.addEventListener('close', () => {
+    if (location.hash === '#demo') {
+      one('#demo').scrollIntoView();
+      one('#question').focus({preventScroll:true});
+    } else opener?.focus({preventScroll:true});
+  });
   one('#close-case').addEventListener('click', closeCase);
   addEventListener('popstate', renderCase);
   addEventListener('hashchange', renderCase);
