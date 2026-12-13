@@ -260,16 +260,46 @@ dialog::backdrop{background:rgba(16,16,15,.54);backdrop-filter:blur(4px)}
 
 #resumes a{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:.25em} #resumes a:hover{color:var(--accent)} .case-copy dd{overflow-wrap:anywhere}
 
-.demo-kicker{color:var(--accent-deep);font-weight:700;margin-bottom:.6rem}
-#college-chat{min-width:0}
-#college-chat label{font:650 1.28rem var(--heading)}
-.examples{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
-.examples button{background:var(--tag);border:1px solid var(--line);border-radius:1.5rem;padding:.55rem .9rem;font-size:.9rem;color:var(--ink)}
+#launch,.chat-top,.entry,.examples button{display:flex;align-items:center;gap:12px}
+#launch{position:fixed;right:clamp(16px,3vw,46px);bottom:calc(22px + env(safe-area-inset-bottom));z-index:6;border-radius:40px;padding:9px 21px 9px 9px;background:#1a1a19;color:white;border:1px solid #ffffff38;box-shadow:0 6px 24px #0003;font:650 15px var(--heading);transition:transform .2s}
+#launch:hover{transform:translateY(-3px)}
+#launch svg,.bot,.entry button{background:var(--accent);color:#161615;border-radius:50%;width:38px;height:38px;padding:9px;flex:none}
+#demo{margin:auto 24px 24px auto;width:min(430px,94vw);max-width:100vw;height:min(610px,92dvh);max-height:100dvh;border:1px solid var(--line)}
+#demo::backdrop{background:#1112;backdrop-filter:none}
+#college-chat{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%;font-size:14px}
+.chat-top{padding:18px 20px;background:#1a1a19;color:white}
+.chat-top strong{font:700 19px var(--heading);letter-spacing:-.5px}
+.chat-top small{display:block;color:#ccc}
+#dismiss{margin-left:auto;padding:10px;border-radius:50%;background:#ffffff14}
+#dismiss:hover{background:#ffffff32}
+#thread{position:relative;overflow:auto;overscroll-behavior:contain;padding:18px 20px}
+.pipeline{background:var(--tag);padding:11px 15px;border-radius:13px;font-size:13px}
+.pipeline summary{font-weight:750;cursor:pointer}
+.pipeline p,.pipeline li{margin-top:8px}
+.pipeline ol{padding-left:18px}
+.pipeline a,.welcome small,.answer small{color:var(--accent-deep);font-weight:750}
+.welcome{margin:32px 0 21px;color:var(--secondary)}
+.welcome small{font-size:10px;letter-spacing:1.6px}
+.welcome strong{display:block;font:700 29px/1.2 var(--heading);letter-spacing:-1.3px;color:var(--ink);margin:7px 0}
+.examples button{border:1px solid var(--line);width:100%;padding:13px 15px;border-radius:14px;margin-top:9px;text-align:left;font-weight:650}
+.examples button:after{content:"↗";margin-left:auto}
+.examples svg,.examples button:hover{color:var(--accent-deep)}
 .examples button:hover{border-color:var(--accent)}
-#question{display:block;width:100%;resize:vertical;background:var(--bg);color:var(--ink);font:inherit;padding:1rem;border-radius:12px;border:1px solid var(--border)}
-#question:focus{outline:2px solid var(--accent)}
-#privacy,#reply small{display:block;color:var(--secondary);font-size:.88rem;margin:.8rem 0 1rem}
-#cancel-query[hidden]{display:none}
-#college-chat button:disabled{opacity:.65;cursor:wait}
-#reply:not(:empty){margin-top:1rem;background:var(--tag);padding:1rem;border-left:3px solid var(--accent);border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere}
-@media print{#demo{display:none}}
+.mine,.answer{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:18px}
+.mine{margin-left:auto;width:fit-content;max-width:88%;padding:10px 15px;background:var(--ink);color:var(--bg);border-radius:18px 18px 4px 18px}
+.answer{line-height:1.7;padding-left:13px;border-left:2px solid var(--accent)}
+.answer small{display:block;margin-top:12px}
+.compose{padding:12px 18px 15px;border-top:1px solid var(--line)}
+.entry{padding:7px 7px 7px 14px;border:1px solid var(--border);border-radius:22px}
+.entry:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px #ff592618}
+#question{min-width:0;flex:1;resize:none;background:none;color:inherit;outline:none;border:0;font:500 16px/22px var(--text);max-height:84px;padding:0}
+#privacy{font-size:11px;line-height:1.45;color:var(--secondary);margin-top:10px}
+.bottom{padding-bottom:95px}
+@media(max-width:540px){
+ #launch{font-size:14px;padding:6px 15px 6px 6px;gap:8px;bottom:calc(12px + env(safe-area-inset-bottom))}
+ #demo{margin:auto 0 0;width:100%;height:94dvh;border-radius:22px 22px 0 0}
+ .compose{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+ #thread,.chat-top{padding:14px}
+ .welcome{margin:20px 0}
+}
+@media print{#launch,#demo{display:none}}

@@ -8,7 +8,7 @@
   const links = all('nav a');
   const sections = links.map(link => one(link.hash));
   const themeButton = one('#theme');
-  const dialog = one('dialog');
+  const dialog = one('dialog[aria-labelledby="case-title"]');
   const projects = all('.summary h3 a');
   const copyButton = one('#copy-email');
   const setIcon = (button, id) => button.querySelector('use').setAttribute('href', '#' + id);
@@ -110,10 +110,7 @@
   dialog.addEventListener('cancel', event => {event.preventDefault(); closeCase();});
   dialog.addEventListener('click', event => {if (event.target === dialog) closeCase();});
   dialog.addEventListener('close', () => {
-    if (location.hash === '#demo') {
-      one('#demo').scrollIntoView();
-      one('#question').focus({preventScroll:true});
-    } else opener?.focus({preventScroll:true});
+    if (location.hash !== '#demo') opener?.focus({preventScroll:true});
   });
   one('#close-case').addEventListener('click', closeCase);
   addEventListener('popstate', renderCase);

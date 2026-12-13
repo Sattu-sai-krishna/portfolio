@@ -12,12 +12,12 @@
   <link rel="icon" href="assets/sk.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="assets/dm-sans.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/manrope.woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=chat2">
   <script>
     try { if (localStorage.getItem('sk-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}
   </script>
-  <script src="portfolio.js" defer></script>
-  <script src="demo.js" defer></script>
+  <script src="portfolio.js?v=chat2" defer></script>
+  <script src="demo.js?v=chat2" defer></script>
 </head>
 <body>
   <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute">
@@ -133,22 +133,6 @@
         </article>
       </div>
     </section>
-    <section id="demo" class="wrap block split" aria-labelledby="demo-title">
-      <div><p class="demo-kicker">Multimodal AI Copilot</p>
-        <h2 id="demo-title">Try the<br> assistant<span class="period">.</span></h2></div>
-      <form id="college-chat">
-        <label for="question">Ask about Thangavelu Engineering College</label>
-        <div class="examples">
-          <button type="button">Which courses are offered?</button>
-          <button type="button">Where is the campus?</button>
-        </div>
-        <textarea id="question" name="question" rows="3" required minlength="2" maxlength="1000" placeholder="Type a college question…" aria-describedby="privacy"></textarea>
-        <p id="privacy">Questions may go to Groq, Gemini and web search. Leave out personal details. Check important answers with the college.</p>
-        <button type="submit" class="btn solid">Ask assistant</button>
-        <button type="button" id="cancel-query" class="btn outline" hidden>Cancel</button>
-        <div id="reply" role="status" aria-live="polite"></div>
-      </form>
-    </section>
     <section id="skills" class="wrap block split" aria-labelledby="skills-title">
       <h2 id="skills-title">Technical skills<span class="period">.</span></h2>
       <div class="rows">
@@ -201,14 +185,52 @@
       <div class="case-copy"></div>
     </div>
   </dialog>
+  <button id="launch" aria-haspopup="dialog" aria-controls="demo">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11v4a4 4 0 0 1-4 4H9l-5 3v-4a4 4 0 0 1-2-3V8a4 4 0 0 1 4-4h5M7 10h5m-5 4h8"/><path fill="currentColor" d="m18 1 1.2 3.8L23 6l-3.8 1.2L18 11l-1.2-3.8L13 6l3.8-1.2Z"/></svg>
+    Chat with RAG
+  </button>
+  <dialog id="demo" aria-labelledby="demo-title">
+    <form id="college-chat">
+      <div class="chat-top">
+        <span class="bot"><svg class="icon" aria-hidden="true"><use href="#cpu"/></svg></span>
+        <div><strong id="demo-title">Campus Search</strong><small>Thangavelu Engineering College</small></div>
+        <button type="button" id="dismiss" aria-label="Close chat"><svg class="icon"><use href="#close"/></svg></button>
+      </div>
+      <div id="thread">
+        <details class="pipeline">
+          <summary>How this RAG system works</summary>
+          <p>Retrieval-augmented generation gives the model relevant college material before it writes an answer.</p>
+          <ol><li><b>MiniLM</b> turns your question into 384 numbers that represent its meaning.</li>
+          <li><b>FAISS</b> finds similar passages. Keyword matching helps rank them.</li>
+          <li><b>Generation</b> uses the selected text to write an answer. Each question stands alone.</li></ol>
+          <a href="https://github.com/Sattu-sai-krishna/college-ai-assistant" target="_blank" rel="noopener noreferrer">Explore the code on GitHub &#8599;</a>
+        </details>
+        <div class="welcome"><small>SEARCH THE COLLEGE DOCUMENTS</small><strong>Explore the campus<span class="period">.</span></strong><p>Start with a topic or write your own question.</p></div>
+        <div class="examples">
+          <button type="button"><svg class="icon"><use href="#degree"/></svg>Which courses are offered?</button>
+          <button type="button"><svg class="icon"><use href="#folder"/></svg>How do I apply?</button>
+          <button type="button"><svg class="icon"><use href="#pin"/></svg>Where is the campus?</button>
+        </div>
+        <div id="messages" role="log" aria-label="Conversation"></div>
+      </div>
+      <div class="compose">
+        <div class="entry">
+          <textarea id="question" aria-label="College question" name="question" rows="1" required minlength="2" maxlength="1000" placeholder="Ask a question..." aria-describedby="privacy"></textarea>
+          <button type="submit" aria-label="Send question"><svg class="icon" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
+          <button type="button" id="cancel-query" aria-label="Stop response" hidden>&#9632;</button>
+        </div>
+        <p id="privacy">Leave out personal details. Questions may go to Groq, Gemini and web search. Verify answers with the college.</p>
+      </div>
+    </form>
+  </dialog>
   <template id="copilot">
     <p class="category">Generative AI</p><h2>Multimodal AI Copilot</h2>
-    <a class="btn outline" href="#demo">Try the assistant</a>
+    <a class="btn outline" href="#demo">Chat with RAG</a>
     <p>A student might type a question, record a voice note or share a page from a document. I built a single assistant that can search college material using any of those inputs.</p>
     <dl><div><dt>Ragas faithfulness</dt><dd>94.2%</dd></div><div><dt>95th percentile latency</dt><dd>1.18 s</dd></div></dl>
     <h3>How it works</h3>
-    <p>Faster-Whisper converts speech to text, and OpenCV extracts frames from video. The assistant searches a FAISS index and reranks passages using keywords before generating an answer.</p>
-    <p>I added caching for repeated questions and a switch from Groq to Gemini if the first service is unavailable. I measured how well the answers matched the retrieved sources using Ragas.</p>
+    <p>The portfolio demo accepts text. In the full app, Whisper transcribes audio and the video workflow extracts frames. For text search, a compact MiniLM model converts each question into a 384-dimensional vector. FAISS compares it with indexed college passages, then keyword matches help rank the results.</p>
+    <p>The language model uses those passages as context. This lets me update the college material without retraining the model. I added caching for repeated questions and a switch from Groq to Gemini if the first service is unavailable. I measured how well the answers matched the retrieved sources using Ragas.</p>
     <a class="btn solid" href="https://github.com/Sattu-sai-krishna/college-ai-assistant" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#github"/></svg>View on GitHub</a>
   </template>
   <template id="jarvis">
