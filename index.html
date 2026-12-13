@@ -125,9 +125,9 @@
         <article>
           <div class="cover"><img loading="lazy" decoding="async" src="assets/voice.webp" alt="" width="1160" height="653"></div>
           <div class="summary">
-            <h3><a href="#jarvis" aria-haspopup="dialog">JARVIS Voice Assistant</a></h3>
-            <p>Uses one intent classifier for spoken and typed requests. JARVIS can look up a forecast, search Wikipedia and read results aloud.</p>
-            <ul class="tags"><li>Python</li><li>scikit-learn</li><li>Speech recognition</li></ul>
+            <h3><a href="#jarvis" aria-haspopup="dialog">JARVIS Desktop Assistant</a></h3>
+            <p>Streams local AI replies on Windows and handles tasks, reminders and app launches through separate commands.</p>
+            <ul class="tags"><li>Python</li><li>Ollama</li><li>SQLite</li></ul>
             <span class="read"><svg class="icon"><use href="#plus"/></svg>Project details</span>
           </div>
         </article>
@@ -253,12 +253,13 @@
     <a class="btn solid" href="https://github.com/Sattu-sai-krishna/college-ai-assistant" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#github"/></svg>View on GitHub</a>
   </template>
   <template id="jarvis">
-    <p class="category">Desktop assistant</p><h2>JARVIS Voice Assistant</h2>
-    <p>I built a Python desktop assistant that accepts voice commands and typed questions. A microphone indicator shows when the assistant is listening.</p>
-    <dl><div><dt>Input modes</dt><dd>2</dd></div><div><dt>Intent classifier</dt><dd>scikit-learn</dd></div></dl>
+    <p class="category">Desktop assistant</p><h2>JARVIS Desktop Assistant</h2>
+    <p>I built a Windows assistant that lets me ask follow-up questions, manage tasks and check laptop performance in one place.</p>
+    <dl><div><dt>Local model</dt><dd>Llama 3.2 3B</dd></div><div><dt>Storage</dt><dd>SQLite</dd></div></dl>
     <h3>How it works</h3>
-    <p>JARVIS converts speech to text and uses the same classifier for both input modes. It routes a weather question to a forecast lookup or a search request to Google, Wikipedia or YouTube.</p>
-    <p>The assistant displays its response and reads it aloud.</p>
+    <p>Ask AI streams replies from Ollama and includes the last three exchanges for context. A separate command handler manages reminders and asks for confirmation before opening an app or website.</p>
+    <p>Typed AI questions stay on the laptop. Optional voice input uses Google transcription after consent, and the user reviews the transcript before sending it.</p>
+    <a href="https://github.com/Sattu-sai-krishna/jarvis/blob/main/DESKTOP.md" target="_blank" rel="noopener noreferrer">Windows setup guide</a>
     <a class="btn solid" href="https://github.com/Sattu-sai-krishna/jarvis" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#github"/></svg>View on GitHub</a>
   </template>
   <template id="prediction">
