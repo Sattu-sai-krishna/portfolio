@@ -303,3 +303,23 @@ dialog::backdrop{background:rgba(16,16,15,.54);backdrop-filter:blur(4px)}
  .welcome{margin:20px 0}
 }
 @media print{#launch,#demo{display:none}}
+
+#demo{height:min(684px,94dvh);width:min(448px,94vw)}
+#college-chat{grid-template-rows:auto auto minmax(0,1fr) auto}
+.mode-switch{display:flex;padding:4px;margin:14px 18px 0;border-radius:14px;background:var(--tag)}
+.mode-switch button{flex:1;padding:9px 0;border-radius:11px;font-size:13px;font-weight:700;color:var(--secondary)}
+.mode-switch button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 5px #0002}
+.mode-switch button:disabled{cursor:wait}
+#profile-view .welcome{margin:12px 0 24px}
+#profile-view .welcome strong{font-size:32px}
+#profile-view .answer{border:1px solid var(--line);padding:15px;border-radius:4px 18px 18px;background:var(--bg);white-space:normal}
+#profile-view .answer:before{content:"SAI / AI GUIDE";display:block;color:var(--accent-deep);letter-spacing:1.3px;font:750 10px var(--heading);margin-bottom:9px}
+#profile-view .answer p{white-space:pre-wrap}
+#profile-view .answer ul{padding-left:18px;margin-top:8px}
+#profile-view .answer li{margin-top:6px}
+#profile-view .answer li::marker{color:var(--accent)}
+.references{display:flex;flex-wrap:wrap;gap:7px;border-top:1px solid var(--line);padding-top:12px;margin-top:13px}
+.references a{font-size:12px;background:var(--tag);border-radius:9px;padding:6px 10px;font-weight:700}
+.references a:hover{color:var(--accent-deep)}
+.streaming p:after{content:"";display:inline-block;width:6px;height:14px;background:var(--accent);vertical-align:middle;margin-left:3px}
+@media(max-width:540px){#demo{width:100%}.mode-switch{margin:10px 12px 0}#profile-view .welcome{margin:4px 0 16px}}

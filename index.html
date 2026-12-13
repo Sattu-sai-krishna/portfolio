@@ -12,12 +12,12 @@
   <link rel="icon" href="assets/sk.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="assets/dm-sans.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/manrope.woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=chat2">
+  <link rel="stylesheet" href="style.css?v=chat3">
   <script>
     try { if (localStorage.getItem('sk-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}
   </script>
-  <script src="portfolio.js?v=chat2" defer></script>
-  <script src="demo.js?v=chat2" defer></script>
+  <script src="portfolio.js?v=chat3" defer></script>
+  <script src="demo.js?v=chat3" defer></script>
 </head>
 <body>
   <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute">
@@ -187,7 +187,7 @@
   </dialog>
   <button id="launch" aria-haspopup="dialog" aria-controls="demo">
     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11v4a4 4 0 0 1-4 4H9l-5 3v-4a4 4 0 0 1-2-3V8a4 4 0 0 1 4-4h5M7 10h5m-5 4h8"/><path fill="currentColor" d="m18 1 1.2 3.8L23 6l-3.8 1.2L18 11l-1.2-3.8L13 6l3.8-1.2Z"/></svg>
-    Chat with RAG
+    Chat with me
   </button>
   <dialog id="demo" aria-labelledby="demo-title">
     <form id="college-chat">
@@ -196,7 +196,21 @@
         <div><strong id="demo-title">Campus Search</strong><small>Thangavelu Engineering College</small></div>
         <button type="button" id="dismiss" aria-label="Close chat"><svg class="icon"><use href="#close"/></svg></button>
       </div>
+      <div class="mode-switch" role="group" aria-label="Choose assistant">
+        <button type="button" id="profile-mode">About Sai</button>
+        <button type="button" id="campus-mode">Campus Search</button>
+      </div>
       <div id="thread">
+        <div id="profile-view">
+          <div class="welcome"><small>AI PORTFOLIO GUIDE</small><strong>Meet Sai Krishna<span class="period">.</span></strong><p>Ask about my work, then check the results in my r&eacute;sum&eacute; and code.</p></div>
+          <div class="examples">
+            <button type="button"><svg class="icon"><use href="#code"/></svg>What are Sai's strongest skills?</button>
+            <button type="button"><svg class="icon"><use href="#folder"/></svg>Show me his three projects.</button>
+            <button type="button"><svg class="icon"><use href="#degree"/></svg>What is his education and CGPA?</button>
+          </div>
+          <div class="chat-log" role="log" aria-label="Portfolio conversation"></div>
+        </div>
+        <div id="campus-view" hidden>
         <details class="pipeline">
           <summary>How this RAG system works</summary>
           <p>Retrieval-augmented generation gives the model relevant college material before it writes an answer.</p>
@@ -211,11 +225,11 @@
           <button type="button"><svg class="icon"><use href="#folder"/></svg>How do I apply?</button>
           <button type="button"><svg class="icon"><use href="#pin"/></svg>Where is the campus?</button>
         </div>
-        <div id="messages" role="log" aria-label="Conversation"></div>
+        <div class="chat-log" role="log" aria-label="College conversation"></div></div>
       </div>
       <div class="compose">
         <div class="entry">
-          <textarea id="question" aria-label="College question" name="question" rows="1" required minlength="2" maxlength="1000" placeholder="Ask a question..." aria-describedby="privacy"></textarea>
+          <textarea id="question" aria-label="Your question" name="question" rows="1" required minlength="2" maxlength="1000" placeholder="Ask a question..." aria-describedby="privacy"></textarea>
           <button type="submit" aria-label="Send question"><svg class="icon" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
           <button type="button" id="cancel-query" aria-label="Stop response" hidden>&#9632;</button>
         </div>
