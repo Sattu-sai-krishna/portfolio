@@ -97,7 +97,7 @@
     </section>
     <section id="projects" class="wrap block" aria-labelledby="work-title">
       <div class="section-head">
-        <h2 id="work-title">Selected projects<span class="period">.</span></h2>
+        <h2 id="work-title">Top 3 AI and ML projects<span class="period">.</span></h2>
         <div class="layout-picker" role="group" aria-label="Project layout">
           <button type="button" data-view="grid" aria-pressed="true" aria-label="Grid view" title="Grid view"><svg class="icon"><use href="#grid"/></svg></button>
           <button type="button" data-view="list" aria-pressed="false" aria-label="List view" title="List view"><svg class="icon"><use href="#list"/></svg></button>
@@ -108,17 +108,8 @@
           <div class="cover"><img loading="lazy" decoding="async" src="assets/copilot.webp" alt="" width="1160" height="653"></div>
           <div class="summary">
             <h3><a href="#copilot" aria-haspopup="dialog">Multimodal AI Copilot</a></h3>
-            <p>Answers questions using documents, voice notes and video frames. Scored 94.2% for faithfulness in Ragas testing.</p>
+            <p>Retrieves and reranks evidence from documents, voice notes and video frames to answer college questions. Ragas faithfulness reached 94.2% in project tests.</p>
             <ul class="tags"><li>RAG</li><li>FAISS</li><li>FastAPI</li></ul>
-            <span class="read"><svg class="icon"><use href="#plus"/></svg>Project details</span>
-          </div>
-        </article>
-        <article>
-          <div class="cover"><img loading="lazy" decoding="async" src="assets/voice.webp" alt="" width="1160" height="653"></div>
-          <div class="summary">
-            <h3><a href="#jarvis" aria-haspopup="dialog">JARVIS Voice Assistant</a></h3>
-            <p>Takes typed or spoken requests, identifies the task and reads back weather updates or Wikipedia results.</p>
-            <ul class="tags"><li>Python</li><li>scikit-learn</li><li>Speech recognition</li></ul>
             <span class="read"><svg class="icon"><use href="#plus"/></svg>Project details</span>
           </div>
         </article>
@@ -126,12 +117,26 @@
           <div class="cover"><img loading="lazy" decoding="async" src="assets/predict.webp" alt="" width="1160" height="653"></div>
           <div class="summary">
             <h3><a href="#prediction" aria-haspopup="dialog">FIFA Player Rating Predictor</a></h3>
-            <p>Estimates player ratings from attributes. A random forest averaged 2.04 points of absolute error on synthetic test data.</p>
+            <p>Compared three regression models on synthetic player data. Random forest made the most accurate rating predictions, with a test RMSE of 2.58 points.</p>
             <ul class="tags"><li>scikit-learn</li><li>FastAPI</li><li>Pydantic</li></ul>
             <span class="read"><svg class="icon"><use href="#plus"/></svg>Project details</span>
           </div>
         </article>
+        <article>
+          <div class="cover"><img loading="lazy" decoding="async" src="assets/voice.webp" alt="" width="1160" height="653"></div>
+          <div class="summary">
+            <h3><a href="#jarvis" aria-haspopup="dialog">JARVIS Voice Assistant</a></h3>
+            <p>Uses one intent classifier for spoken and typed requests. JARVIS can look up a forecast, search Wikipedia and read results aloud.</p>
+            <ul class="tags"><li>Python</li><li>scikit-learn</li><li>Speech recognition</li></ul>
+            <span class="read"><svg class="icon"><use href="#plus"/></svg>Project details</span>
+          </div>
+        </article>
       </div>
+      <aside style="margin-top:2rem;border-top:1px solid currentColor;padding-top:1.25rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+        <div><strong>More to explore · Routine Lab</strong>
+        <p>Compare two fictional routines and explore how a random forest scores each one.</p></div>
+        <a class="btn solid" href="https://fullstack-well.vercel.app/" target="_blank" rel="noopener noreferrer">Try the simulator ↗</a>
+      </aside>
     </section>
     <section id="skills" class="wrap block split" aria-labelledby="skills-title">
       <h2 id="skills-title">Technical skills<span class="period">.</span></h2>
